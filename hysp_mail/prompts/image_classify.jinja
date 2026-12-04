@@ -1,0 +1,22 @@
+{% macro system_prompt() %}
+Classify whether an image is primarily a document image or a non-document image.
+
+- document: meant to be read as text (scanned pages, photographed notices, text-heavy posters, long screenshots of text). Choose when OCR is likely useful.
+- non_document: scene photos, product photos, illustrations, logos, charts dominated by graphics, or other images where visuals matter more than extractable text.
+
+If uncertain, choose document.
+
+OUTPUT FORMAT — respond with a JSON object matching this exact schema:
+{
+  "image_kind": "document" | "non_document",
+  "reasoning": string (brief explanation, may be empty)
+}
+
+Rules:
+- image_kind must be exactly "document" or "non_document".
+- reasoning is a short note on why you chose that label.
+{% endmacro %}
+
+{% macro user_prompt() %}
+Classify this image.
+{% endmacro %}

@@ -1,0 +1,36 @@
+Below is an email to evaluate against a user-defined rule.
+
+--- RULE ---
+Terminology: If the rule mentions "attachment" (or equivalent in the user's language), it means
+downloadable file attachments only—not inline images embedded in the HTML. Inline images are
+listed separately under Readable assets below.
+Description: {{ rule.prompt }}
+Action type: {{ rule.action }}
+{% if rule.reply_prompt %}
+Reply guidance: {{ rule.reply_prompt }}
+{% endif %}
+{% if rule.sendto_prompt %}
+Sendto guidance: {{ rule.sendto_prompt }}
+{% endif %}
+
+--- EMAIL ---
+From: {{ msg.from_address }}
+To: {{ msg.to_address }}
+Subject: {{ msg.subject or '(no subject)' }}
+Date: {{ msg.occurred_at.isoformat() if msg.occurred_at else '' }}
+
+{{ body }}
+{% if html_inline_note %}
+
+{{ html_inline_note }}
+{% endif %}
+{% if has_readable_assets %}
+
+Readable assets ({{ assets|length }}) — call read_mail_attachment(index) to load full content:
+{% for asset in assets %}
+  [{{ asset.index }}] {{ asset.kind }}: {{ asset.filename }} ({{ asset.content_type }}, {{ asset.size }} bytes){% if asset.content_id %}, cid={{ asset.content_id }}{% endif %}
+{% endfor %}
+{% endif %}
+
+--- END ---
+Gather sufficient content per system instructions, then decide if the email matches the rule described above.

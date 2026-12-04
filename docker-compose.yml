@@ -1,0 +1,41 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: hysp_mail
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - mail_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hysp_mail"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@database:5432/hysp_mail
+    ports:
+      - "8010:8000"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  inbox:
+    build:
+      context: ./frontend
+      args:
+        ENVIRONMENT: local
+    ports:
+      - "3001:80"
+    depends_on:
+      - api
+
+volumes:
+  mail_postgres_data:

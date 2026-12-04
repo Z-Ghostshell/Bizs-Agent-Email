@@ -1,0 +1,392 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme tokens: :root = light default; dark/sepia override ───────────── */
+:root {
+  /* Light: neutral canvas + blue accents; amber reserved for primary CTAs */
+  --color-background: #fafafa;
+  --color-foreground: #111827;
+  --color-muted-foreground: #5c6370;
+  --color-label: #6b7280;
+  --color-border: #e5e7eb;
+  --color-card: #ffffff;
+  --color-input: #ffffff;
+  --color-input-border: #d1d5db;
+  --color-header: #ffffff;
+  --color-sidebar: #f4f5f7;
+  --color-sidebar-mobile: #ffffff;
+  --color-primary: #ea580c;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e5e7eb;
+  --color-secondary-foreground: #374151;
+  --color-heading: #111827;
+  --color-link: #2563eb;
+  --color-link-hover: #1d4ed8;
+  --color-nav-active-bg: #e8eef7;
+  --color-nav-active-fg: #1e3a8a;
+  --color-nav-fg: #4b5563;
+  --color-nav-hover-bg: #eceff3;
+  --color-compose-border: #d1d5db;
+  --color-compose-bg: #ffffff;
+  --color-compose-fg: #374151;
+  --color-compose-hover-bg: #f3f4f6;
+  --color-compose-hover-border: rgba(37, 99, 235, 0.35);
+  --color-admin-badge-bg: #ffedd5;
+  --color-admin-badge-fg: #9a3412;
+  --color-divider-line: rgba(229, 231, 235, 0.95);
+  --color-thread-hover: #f3f4f6;
+  --color-thread-unread-bg: #e8f3ff;
+  --color-thread-unread-hover: #d9ecff;
+  --color-thread-active-bg: #e8f0fe;
+  --color-thread-active-border: #2563eb;
+  --color-bubble-out-bg: #f0f7ff;
+  --color-bubble-out-body-bg: #f8fbff;
+  --color-bubble-out-border: #bfdbfe;
+  --color-bubble-in-bg: #ffffff;
+  --color-bubble-in-border: #e5e7eb;
+  --color-reply-bar: #fafafa;
+  --color-reply-textarea-bg: #ffffff;
+  --color-reply-textarea-border: #d1d5db;
+  --color-reply-textarea-fg: #111827;
+  --color-placeholder: #9ca3af;
+  --color-modal-overlay: rgba(17, 24, 39, 0.4);
+  --color-scrollbar-track: #f3f4f6;
+  --color-scrollbar-thumb: #d1d5db;
+  --color-scrollbar-thumb-hover: #9ca3af;
+  --color-login-from: #f8fafc;
+  --color-login-via: #e8eef7;
+  --color-login-to: #f1f5f9;
+  --color-login-card: #ffffff;
+  --color-login-card-border: #e5e7eb;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-success-fg: #047857;
+  --color-success-muted: #065f46;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-warning-fg: #92400e;
+  --color-destructive-bg: #fef2f2;
+  --color-destructive-border: #f87171;
+  --color-destructive-fg: #b91c1c;
+  --color-destructive-hover: #fee2e2;
+  --color-destructive-solid: #dc2626;
+  --color-destructive-solid-fg: #ffffff;
+  --color-dropdown-bg: #ffffff;
+  --color-dropdown-border: #e5e7eb;
+  --color-dropdown-hover: #f3f4f6;
+  --color-dropdown-selected: #eff6ff;
+  --color-menu-button-hover: #f3f4f6;
+  --color-strip-border: #e5e7eb;
+  --color-ring: rgba(37, 99, 235, 0.35);
+  --color-inactive-badge-bg: #e5e7eb;
+  --color-inactive-badge-fg: #4b5563;
+  /* Email preview strip: header tint + body canvas (single card, no inner frame) */
+  --color-mail-preview-header-bg: #f3f4f6;
+  --color-mail-preview-body-bg: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --color-background: #020617;
+  --color-foreground: #f1f5f9;
+  --color-muted-foreground: #94a3b8;
+  --color-label: #64748b;
+  --color-border: #1e293b;
+  --color-card: rgba(15, 23, 42, 0.65);
+  --color-input: #020617;
+  --color-input-border: #334155;
+  --color-header: rgba(15, 23, 42, 0.82);
+  --color-sidebar: rgba(15, 23, 42, 0.45);
+  --color-sidebar-mobile: #0f172a;
+  --color-primary: #f59e0b;
+  --color-primary-foreground: #0c0a09;
+  --color-secondary: #334155;
+  --color-secondary-foreground: #e2e8f0;
+  --color-heading: #fef3c7;
+  --color-link: #fbbf24;
+  --color-link-hover: #fde68a;
+  --color-nav-active-bg: rgba(245, 158, 11, 0.2);
+  --color-nav-active-fg: #fde68a;
+  --color-nav-fg: #94a3b8;
+  --color-nav-hover-bg: rgba(30, 41, 59, 0.75);
+  --color-compose-border: #475569;
+  --color-compose-bg: rgba(30, 41, 59, 0.55);
+  --color-compose-fg: #fde68a;
+  --color-compose-hover-bg: #1e293b;
+  --color-compose-hover-border: rgba(245, 158, 11, 0.35);
+  --color-admin-badge-bg: rgba(245, 158, 11, 0.2);
+  --color-admin-badge-fg: #fbbf24;
+  --color-divider-line: rgba(51, 65, 85, 0.85);
+  --color-thread-hover: rgba(30, 41, 59, 0.65);
+  --color-thread-unread-bg: rgba(59, 130, 246, 0.18);
+  --color-thread-unread-hover: rgba(59, 130, 246, 0.28);
+  --color-thread-active-bg: rgba(30, 41, 59, 0.92);
+  --color-thread-active-border: #f59e0b;
+  --color-bubble-out-bg: rgba(120, 53, 15, 0.35);
+  --color-bubble-out-body-bg: rgba(120, 53, 15, 0.18);
+  --color-bubble-out-border: rgba(180, 83, 9, 0.45);
+  --color-bubble-in-bg: rgba(15, 23, 42, 0.55);
+  --color-bubble-in-border: #1e293b;
+  --color-reply-bar: rgba(2, 6, 23, 0.55);
+  --color-reply-textarea-bg: #020617;
+  --color-reply-textarea-border: #334155;
+  --color-reply-textarea-fg: #f1f5f9;
+  --color-placeholder: #64748b;
+  --color-modal-overlay: rgba(0, 0, 0, 0.62);
+  --color-scrollbar-track: #0f172a;
+  --color-scrollbar-thumb: #334155;
+  --color-scrollbar-thumb-hover: #475569;
+  --color-login-from: #020617;
+  --color-login-via: #0f172a;
+  --color-login-to: #1e1b4b;
+  --color-login-card: rgba(15, 23, 42, 0.88);
+  --color-login-card-border: #1e293b;
+  --color-success-bg: rgba(6, 78, 59, 0.35);
+  --color-success-border: rgba(6, 95, 70, 0.45);
+  --color-success-fg: #6ee7b7;
+  --color-success-muted: #a7f3d0;
+  --color-warning-bg: rgba(120, 53, 15, 0.35);
+  --color-warning-border: rgba(180, 83, 9, 0.45);
+  --color-warning-fg: #fcd34d;
+  --color-destructive-bg: rgba(127, 29, 29, 0.55);
+  --color-destructive-border: #ef4444;
+  --color-destructive-fg: #fecaca;
+  --color-destructive-hover: rgba(153, 27, 27, 0.75);
+  --color-destructive-solid: #dc2626;
+  --color-destructive-solid-fg: #ffffff;
+  --color-dropdown-bg: #020617;
+  --color-dropdown-border: #334155;
+  --color-dropdown-hover: rgba(30, 41, 59, 0.85);
+  --color-dropdown-selected: rgba(30, 41, 59, 0.95);
+  --color-menu-button-hover: rgba(30, 41, 59, 0.85);
+  --color-strip-border: rgba(71, 85, 105, 0.65);
+  --color-ring: rgba(245, 158, 11, 0.45);
+  --color-inactive-badge-bg: #334155;
+  --color-inactive-badge-fg: #94a3b8;
+  --color-mail-preview-header-bg: #1e293b;
+  --color-mail-preview-body-bg: #0f172a;
+}
+
+:root[data-theme="sepia"] {
+  --color-background: #f4ecd8;
+  --color-foreground: #3d2914;
+  --color-muted-foreground: #6b5344;
+  --color-label: #8c7359;
+  --color-border: #d4c4a8;
+  --color-card: #faf6eb;
+  --color-input: #fffcf5;
+  --color-input-border: #c9b896;
+  --color-header: rgba(250, 246, 235, 0.92);
+  --color-sidebar: #ebe4d4;
+  --color-sidebar-mobile: #f4ecd8;
+  --color-primary: #c2410c;
+  --color-primary-foreground: #fff7ed;
+  --color-secondary: #d4c4a8;
+  --color-secondary-foreground: #431407;
+  --color-heading: #7c2d12;
+  --color-link: #c2410c;
+  --color-link-hover: #9a3412;
+  --color-nav-active-bg: rgba(194, 65, 12, 0.15);
+  --color-nav-active-fg: #9a3412;
+  --color-nav-fg: #6b5344;
+  --color-nav-hover-bg: rgba(212, 196, 168, 0.65);
+  --color-compose-border: #c9b896;
+  --color-compose-bg: rgba(255, 252, 245, 0.85);
+  --color-compose-fg: #7c2d12;
+  --color-compose-hover-bg: #ebe4d4;
+  --color-compose-hover-border: rgba(194, 65, 12, 0.4);
+  --color-admin-badge-bg: rgba(194, 65, 12, 0.18);
+  --color-admin-badge-fg: #9a3412;
+  --color-divider-line: rgba(139, 115, 85, 0.4);
+  --color-thread-hover: rgba(235, 228, 212, 0.95);
+  --color-thread-unread-bg: rgba(37, 99, 235, 0.12);
+  --color-thread-unread-hover: rgba(37, 99, 235, 0.2);
+  --color-thread-active-bg: rgba(255, 247, 237, 0.98);
+  --color-thread-active-border: #c2410c;
+  --color-bubble-out-bg: rgba(255, 228, 194, 0.55);
+  --color-bubble-out-body-bg: rgba(255, 228, 194, 0.28);
+  --color-bubble-out-border: rgba(154, 52, 18, 0.35);
+  --color-bubble-in-bg: rgba(255, 252, 245, 0.95);
+  --color-bubble-in-border: #d4c4a8;
+  --color-reply-bar: rgba(250, 246, 235, 0.98);
+  --color-reply-textarea-bg: #fffcf5;
+  --color-reply-textarea-border: #c9b896;
+  --color-reply-textarea-fg: #3d2914;
+  --color-placeholder: #8c7359;
+  --color-modal-overlay: rgba(30, 20, 10, 0.45);
+  --color-scrollbar-track: #ebe4d4;
+  --color-scrollbar-thumb: #c9b896;
+  --color-scrollbar-thumb-hover: #a69078;
+  --color-login-from: #f4ecd8;
+  --color-login-via: #ead4b8;
+  --color-login-to: #e8dcc8;
+  --color-login-card: rgba(255, 252, 245, 0.94);
+  --color-login-card-border: #d4c4a8;
+  --color-success-bg: rgba(20, 83, 45, 0.1);
+  --color-success-border: rgba(20, 83, 45, 0.35);
+  --color-success-fg: #166534;
+  --color-success-muted: #14532d;
+  --color-warning-bg: rgba(255, 228, 194, 0.65);
+  --color-warning-border: rgba(154, 52, 18, 0.35);
+  --color-warning-fg: #9a3412;
+  --color-destructive-bg: rgba(254, 226, 226, 0.9);
+  --color-destructive-border: #dc2626;
+  --color-destructive-fg: #991b1b;
+  --color-destructive-hover: #fecaca;
+  --color-destructive-solid: #b91c1c;
+  --color-destructive-solid-fg: #fff7ed;
+  --color-dropdown-bg: #fffcf5;
+  --color-dropdown-border: #d4c4a8;
+  --color-dropdown-hover: #ebe4d4;
+  --color-dropdown-selected: rgba(235, 228, 212, 0.95);
+  --color-menu-button-hover: rgba(235, 228, 212, 0.9);
+  --color-strip-border: rgba(139, 115, 85, 0.45);
+  --color-ring: rgba(194, 65, 12, 0.4);
+  --color-inactive-badge-bg: #d4c4a8;
+  --color-inactive-badge-fg: #5c4d3d;
+  --color-mail-preview-header-bg: #ebe4d4;
+  --color-mail-preview-body-bg: #fffcf5;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--color-scrollbar-track);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid var(--color-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--color-scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: var(--color-scrollbar-track);
+  }
+}
+
+/* Bizs Agent Mail login — matches bizs-site typography and indigo palette */
+.login-page {
+  background: #fff;
+  color: #1e293b;
+}
+
+.login-page-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.login-page-glow::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  width: 48rem;
+  height: 48rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.14) 0%,
+    rgba(99, 102, 241, 0.04) 45%,
+    transparent 70%
+  );
+}
+
+.login-brand-gradient {
+  background: linear-gradient(135deg, #6366f1, #4338ca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rule match trace step detail blocks */
+.trace-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.trace-detail__title {
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.trace-detail__kv {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.trace-detail__kv-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+}
+
+.trace-detail__kv-row dt {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.trace-detail__kv-row dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+.trace-detail__list-title,
+.trace-detail__preview-title {
+  margin: 0 0 0.25rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.trace-detail__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.trace-detail__list li {
+  word-break: break-word;
+}
+
+.trace-detail__preview {
+  margin: 0;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--input) 40%, transparent);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, monospace;
+  font-size: inherit;
+}

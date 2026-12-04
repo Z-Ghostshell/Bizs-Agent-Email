@@ -1,0 +1,52 @@
+{
+  "name": "hysp-mail",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run setup-dev-config && vite",
+    "local": "npm run setup-local-config && vite",
+    "setup-dev-config": "mkdir -p public && cp -rf deploy/config.dev.js public/config.js",
+    "setup-local-config": "mkdir -p public && cp -rf deploy/config.local.js public/config.js",
+    "setup-prod-config": "mkdir -p public && cp -rf deploy/config.prod.js public/config.js",
+    "build": "npm run setup-prod-config && tsc && vite build",
+    "build-dev": "npm run setup-dev-config && tsc && vite build",
+    "build-local": "npm run setup-local-config && tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,css,scss,json,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,css,scss,json,md}\""
+  },
+  "dependencies": {
+    "lucide-react": "^0.263.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.18.2"
+  },
+  "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^5.2.2",
+    "@types/react": "^18.0.28",
+    "@types/react-dom": "^18.0.11",
+    "@vitejs/plugin-react": "^4.0.0",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.20.1",
+    "eslint-plugin-react": "^7.32.2",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^15.15.0",
+    "postcss": "^8.5.26",
+    "prettier": "3.9.6",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.0.2",
+    "typescript-eslint": "^8.44.1",
+    "vite": "^6.3.6"
+  },
+  "overrides": {
+    "brace-expansion@1": "1.1.18",
+    "brace-expansion": "5.0.9",
+    "js-yaml": "4.3.1",
+    "nanoid": "3.3.18",
+    "postcss": "$postcss"
+  }
+}
