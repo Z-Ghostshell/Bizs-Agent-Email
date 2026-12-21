@@ -3,7 +3,7 @@ name = "resend-client"
 version = "0.1.0"
 description = "Resend API client for transactional email"
 requires-python = ">=3.11"
-license = {text = "MIT"}
+license = {text = "LicenseRef-MITNC-1.0"}
 dependencies = [
     "click>=8.0.0",
     "httpx>=0.27,<0.29",

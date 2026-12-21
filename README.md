@@ -60,4 +60,4 @@ Behavior reference: [docs/design.md](docs/design.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT + NO CLAUDE (`MITNC-1.0`). See [LICENSE](LICENSE).
